@@ -87,6 +87,36 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Quiet, directory=root)) as ht
         expect(tab).to_have_url(origin + "/zh/deploy.html")
         expect(tab.locator("html")).to_have_attribute("lang", "zh-CN")
         ctx.close()
+        # All four CTAs fit without horizontal clipping or overlap. The external
+        # demo link is first in both language variants; navigate rather than merely
+        # reading href. Intercept the actual request so local tests are repeatable.
+        demo_target = 'https://demo.wmind.net/'
+        for locale, path, labels in [
+            ('en-US', '/en/', ['Live Demo', 'Self-host', 'Desktop', 'Mobile']),
+            ('zh-CN', '/zh/', ['在线演示', '服务端部署', '桌面端下载', '移动端下载']),
+        ]:
+            ctx, tab = context(locale)
+            ctx.route(demo_target, lambda route: route.fulfill(status=200, content_type='text/html', body='<title>Demo target</title>'))
+            for width in (320, 390, 640, 768, 820, 1440):
+                tab.set_viewport_size({'width': width, 'height': 900})
+                visit(tab, path, path, 'en' if locale.startswith('en') else 'zh-CN')
+                buttons = tab.locator('.hero .actions a')
+                assert [text.strip() for text in buttons.all_text_contents()] == labels
+                assert buttons.first.get_attribute('href') == 'https://demo.wmind.net'
+                assert buttons.nth(1).get_attribute('href') == './deploy.html'
+                boxes = [button.bounding_box() for button in buttons.all()]
+                assert all(box and box['width'] > 0 and 0 <= box['x'] and box['x'] + box['width'] <= width + 1 for box in boxes), (locale, width, boxes)
+                assert tab.locator('.hero .actions').evaluate('(el) => el.scrollWidth <= el.clientWidth + 1')
+                for i, a in enumerate(boxes):
+                    for b in boxes[i+1:]:
+                        assert a['x'] + a['width'] <= b['x'] + 1 or b['x'] + b['width'] <= a['x'] + 1 or a['y'] + a['height'] <= b['y'] + 1 or b['y'] + b['height'] <= a['y'] + 1, (locale, width, boxes)
+                if width <= 768:
+                    assert abs(boxes[0]['y']-boxes[1]['y']) < 1 and abs(boxes[2]['y']-boxes[3]['y']) < 1 and boxes[2]['y'] > boxes[0]['y'], (locale, width, boxes)
+                buttons.first.focus()
+                tab.keyboard.press('Enter')
+                expect(tab).to_have_url(demo_target)
+                expect(tab).to_have_title('Demo target')
+            ctx.close()
         browser.close()
         assert not errors, errors
         print(f"Chromium passed {count} entry checks plus switches, reload, anchors and storage/JS fallbacks")
