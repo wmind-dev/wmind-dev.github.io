@@ -1,9 +1,10 @@
+---
+layout: null
+---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://wmind-dev.github.io/</loc></url>
-  <url><loc>https://wmind-dev.github.io/guide.html</loc></url>
-  <url><loc>https://wmind-dev.github.io/deploy.html</loc></url>
-  <url><loc>https://wmind-dev.github.io/en/</loc></url>
-  <url><loc>https://wmind-dev.github.io/en/guide.html</loc></url>
-  <url><loc>https://wmind-dev.github.io/en/deploy.html</loc></url>
+{%- assign localized = site.pages | where: 'sitemap_page', true | sort: 'url' -%}
+{% for localized_page in localized %}
+  <url><loc>{{ localized_page.url | remove: 'index.html' | absolute_url | xml_escape }}</loc></url>
+{%- endfor %}
 </urlset>

@@ -1,2 +1,6 @@
+---
+layout: null
+---
 User-agent: *
-Sitemap: https://wmind-dev.github.io/sitemap.xml
+Allow: /
+Sitemap: {{ '/sitemap.xml' | absolute_url }}

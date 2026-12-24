@@ -1,0 +1,7 @@
+# The standard GitHub Pages branch build provides site.url from Pages settings
+# (including the custom domain). Do not pin url to a particular hostname.
+title: Wmind
+theme: null
+exclude:
+  - README.md
+  - tests
