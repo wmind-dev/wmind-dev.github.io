@@ -8,8 +8,8 @@ sitemap_page: true
   <meta charset="utf-8">
   <script src="{{ '/site-language.js' | relative_url }}"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Wmind · 免费开源思维导图，离线编辑与自托管同步</title>
-  <meta name="description" content="在 Windows、macOS、Linux 和 Android 上用 Wmind 离线绘制思维导图与流程图。导入 XMind 文件，选择 22 套模板，或连接自己的服务器同步与分享。">
+  <title>Wmind · 免费开源思维导图：在线体验、离线编辑与自托管</title>
+  <meta name="description" content="在浏览器免费体验 Wmind 思维导图，或下载 Windows、macOS、Linux 桌面版离线编辑。支持导入 XMind、从模板创建导图，也可自托管服务端实现同步和分享。">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="{{ '/zh/' | absolute_url }}">
   <link rel="alternate" hreflang="zh-CN" href="{{ '/zh/' | absolute_url }}">
@@ -20,26 +20,27 @@ sitemap_page: true
   <meta property="og:locale" content="zh_CN">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:url" content="{{ '/zh/' | absolute_url }}">
-  <meta property="og:title" content="Wmind · 免费开源思维导图，离线编辑与自托管同步">
-  <meta property="og:description" content="在 Windows、macOS、Linux 和 Android 上用 Wmind 离线绘制思维导图与流程图。导入 XMind 文件，选择 22 套模板，或连接自己的服务器同步与分享。">
+  <meta property="og:title" content="Wmind · 免费开源思维导图：在线体验、离线编辑与自托管">
+  <meta property="og:description" content="在浏览器免费体验 Wmind 思维导图，或下载 Windows、macOS、Linux 桌面版离线编辑。支持导入 XMind、从模板创建导图，也可自托管服务端实现同步和分享。">
   <meta property="og:image" content="{{ '/assets/editor.webp' | absolute_url }}">
   <meta property="og:image:width" content="1600">
   <meta property="og:image:height" content="1000">
   <meta property="og:image:alt" content="Wmind 编辑器中的产品发布计划导图与六个分支">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Wmind · 免费开源思维导图，离线编辑与自托管同步">
-  <meta name="twitter:description" content="在 Windows、macOS、Linux 和 Android 上用 Wmind 离线绘制思维导图与流程图。导入 XMind 文件，选择 22 套模板，或连接自己的服务器同步与分享。">
+  <meta name="twitter:title" content="Wmind · 免费开源思维导图：在线体验、离线编辑与自托管">
+  <meta name="twitter:description" content="在浏览器免费体验 Wmind 思维导图，或下载 Windows、macOS、Linux 桌面版离线编辑。支持导入 XMind、从模板创建导图，也可自托管服务端实现同步和分享。">
   <meta name="twitter:image" content="{{ '/assets/editor.webp' | absolute_url }}">
   <meta name="twitter:image:alt" content="Wmind 编辑器中的产品发布计划导图与六个分支">
   <link rel="icon" type="image/webp" href="{{ '/assets/wmind.webp' | relative_url }}">
   <link rel="stylesheet" href="{{ '/style.css' | relative_url }}">
+  {% include site-identity.html %}
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "@id": "{{ '/#software' | absolute_url }}",
   "name": "Wmind",
-  "description": "在 Windows、macOS、Linux 和 Android 上用 Wmind 离线绘制思维导图与流程图。导入 XMind 文件，选择 22 套模板，或连接自己的服务器同步与分享。",
+  "description": "在浏览器免费体验 Wmind 思维导图，或下载 Windows、macOS、Linux 桌面版离线编辑。支持导入 XMind、从模板创建导图，也可自托管服务端实现同步和分享。",
   "url": "{{ '/zh/' | absolute_url }}",
   "applicationCategory": "DesignApplication",
   "operatingSystem": [
@@ -90,7 +91,7 @@ sitemap_page: true
     <section class="hero" aria-labelledby="headline">
       <div class="intro wrap">
         <h1 id="headline">让想法<span>自然展开</span></h1>
-        <p>免费开源的思维导图，无会员限制。<br class="phone">电脑和手机都能离线编辑。</p>
+        <p>免费开源的思维导图，无会员限制。<br class="phone">浏览器里直接试用，也可下载桌面版离线编辑。</p>
         <div class="actions">
           <a class="secondary" href="https://demo.wmind.net">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M2 8h20m-12 3 6 3.5-6 3.5Z" stroke-linejoin="round"/></svg>
@@ -302,7 +303,7 @@ sitemap_page: true
         </details>
         <details>
           <summary>支持哪些系统？iPhone 和 iPad 能用吗？</summary>
-          <p>可直接下载 Windows、macOS、Linux 和 Android 版。暂时没有官方 iOS 安装包。可在 Mac 上用 Xcode <a href="./guide.html#ios">自行编译并签名</a>，安装到自己的 iPhone 或 iPad。</p>
+          <p>可直接下载 Windows、macOS 和 Linux 桌面版。Android 安装包以<a href="#mobile">移动端下载区</a>列出的正式发布为准。暂时没有官方 iOS 安装包。可在 Mac 上用 Xcode <a href="./guide.html#ios">自行编译并签名</a>，安装到自己的 iPhone 或 iPad。</p>
         </details>
         <details>
           <summary>电脑和手机都改了同一张图，怎么办？</summary>
@@ -326,7 +327,7 @@ sitemap_page: true
     <section class="downloads" id="download" aria-label="下载与部署">
       <div class="wrap">
         <h2 id="download-title">桌面端下载</h2>
-        <p class="version">Wmind 1.4.1 正在迁移下载渠道；新仓发布对应安装包后，下载链接才会可用。</p>
+        <p class="version">按操作系统和处理器选择桌面版安装包，无需注册账号。</p>
         <p class="version">
           <a id="release" href="https://github.com/wmind-dev/wmind/releases/tag/desktop-v1.4.1">桌面版 v1.4.1</a>
           <span aria-hidden="true">·</span>
@@ -381,17 +382,15 @@ sitemap_page: true
         </div>
         <section class="edition" id="mobile" aria-labelledby="mobile-title">
           <div>
-            <h2 id="mobile-title">移动端下载</h2>
+            <h2 id="mobile-title">移动端安装与试用</h2>
             <p>Android 版可离线编辑，也可连接自己的服务器，在前台自动同步已绑定导图。</p>
+            <p id="android-status">如有完整的官方 APK 和校验清单，会在这里列出。</p>
             <p><a href="./guide.html#android">Android 使用说明 →</a></p>
             <p>iOS 暂未提供安装包。<a href="./guide.html#ios">自行编译 iOS 版 →</a></p>
           </div>
-          <div class="delivery">
-            <a id="android-apk" href="https://github.com/wmind-dev/wmind/releases/download/mobile-v1.4.1/Wmind-1.4.1-android-release.apk">下载通用 APK</a>
-            <a id="android-arm64" href="https://github.com/wmind-dev/wmind/releases/download/mobile-v1.4.1/Wmind-1.4.1-android-arm64-v8a.apk">ARM64</a>
-            <a id="android-armv7" href="https://github.com/wmind-dev/wmind/releases/download/mobile-v1.4.1/Wmind-1.4.1-android-armeabi-v7a.apk">ARMv7</a>
-            <a id="android-sha" href="https://github.com/wmind-dev/wmind/releases/download/mobile-v1.4.1/SHA256SUMS">SHA256SUMS</a>
-            <a id="android-version" href="https://github.com/wmind-dev/wmind/releases/tag/mobile-v1.4.1">Android v1.4.1</a>
+          <div class="delivery" id="android-downloads">
+            <a href="https://github.com/wmind-dev/wmind/releases">查看 GitHub 正式发布</a>
+            <a href="https://demo.wmind.net">在浏览器体验 Wmind</a>
           </div>
         </section>
         <section class="edition" aria-labelledby="server-title">

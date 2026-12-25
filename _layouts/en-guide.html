@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <script src="{{ '/site-language.js' | relative_url }}"{% if page.language_entry %} data-auto-zh="{{ '/zh/guide.html' | relative_url }}"{% endif %}></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Wmind user guide · Installation, import, export and sync</title>
-  <meta name="description" content="Learn to edit maps on desktop and Android, import XMind files, share links and resolve sync conflicts. Build Wmind for your own iPhone or iPad on a Mac.">
+  <title>Wmind user guide · Create, import, export and sync mind maps</title>
+  <meta name="description" content="Create your first Wmind map in the browser or desktop app. Learn to import XMind files, export your work, and sync maps with a self-hosted server.">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="{{ '/en/guide.html' | absolute_url }}">
   <link rel="alternate" hreflang="zh-CN" href="{{ '/zh/guide.html' | absolute_url }}">
@@ -16,15 +16,15 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
   <meta property="og:url" content="{{ '/en/guide.html' | absolute_url }}">
-  <meta property="og:title" content="Wmind user guide · Installation, import, export and sync">
-  <meta property="og:description" content="Learn to edit maps on desktop and Android, import XMind files, share links and resolve sync conflicts. Build Wmind for your own iPhone or iPad on a Mac.">
+  <meta property="og:title" content="Wmind user guide · Create, import, export and sync mind maps">
+  <meta property="og:description" content="Create your first Wmind map in the browser or desktop app. Learn to import XMind files, export your work, and sync maps with a self-hosted server.">
   <meta property="og:image" content="{{ '/assets/editor.webp' | absolute_url }}">
   <meta property="og:image:width" content="1600">
   <meta property="og:image:height" content="1000">
   <meta property="og:image:alt" content="Wmind editor showing a project plan with six branches">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Wmind user guide · Installation, import, export and sync">
-  <meta name="twitter:description" content="Learn to edit maps on desktop and Android, import XMind files, share links and resolve sync conflicts. Build Wmind for your own iPhone or iPad on a Mac.">
+  <meta name="twitter:title" content="Wmind user guide · Create, import, export and sync mind maps">
+  <meta name="twitter:description" content="Create your first Wmind map in the browser or desktop app. Learn to import XMind files, export your work, and sync maps with a self-hosted server.">
   <meta name="twitter:image" content="{{ '/assets/editor.webp' | absolute_url }}">
   <meta name="twitter:image:alt" content="Wmind editor showing a project plan with six branches">
   <link rel="icon" type="image/webp" href="{{ '/assets/wmind.webp' | relative_url }}">
@@ -63,9 +63,9 @@
       <a href="#help">Common questions</a>
     </nav>
     <article>
+      {% include breadcrumbs.html label="Breadcrumb" home="/en/" title="User guide" %}
       <h1>User guide</h1>
-      <p>Wmind 1.4.1 downloads will be available once the new release assets are published.</p>
-      <p class="lead">Start with a single mind map. Edit offline on a computer or Android device, or connect to your own server to use Wmind in a browser.</p>
+      <p class="lead"><a href="https://demo.wmind.net">Create your first mind map in the live demo</a>. Demo maps stay in this browser. For offline editing, <a href="./#download">download the desktop app</a>; to sync across devices, <a href="./deploy.html">set up your own server</a>.</p>
 
       <details class="manual-contents">
         <summary>On this page</summary>
@@ -111,11 +111,10 @@
 
       <section id="android">
         <h2>Edit on Android</h2>
-        <p>Get a signed APK from the <a href="./#mobile">mobile downloads</a>. Confirm that it comes from the Wmind GitHub Release and follow the Android installation prompts. Wmind 1.4.1 supports ARM64 and ARMv7 devices on Android 7.0 (API 24) or later. There is no official iOS installer.</p>
-        <p>If Android 1.3.3 does not show an update after the repository move, download and verify the matching APK above, then install it over the existing app. Do not uninstall first.</p>
+        <p>Check <a href="./#mobile">mobile downloads</a> or the <a href="https://github.com/wmind-dev/wmind/releases">official GitHub releases</a>. Only install an APK listed with checksums in a published mobile release. If none is listed, use the <a href="https://demo.wmind.net">browser demo</a>.</p>
         <details>
-          <summary>Verify the Android 1.4.1 installer</summary>
-          <p>The <a href="https://github.com/wmind-dev/wmind/releases/tag/mobile-v1.4.1">1.4.1 release</a> offers ARM64, ARMv7, and universal APKs. Choose the universal APK if you do not know your architecture. The package name is <code>app.wmind.mobile</code>. Compare the file's SHA-256 with the <a href="https://github.com/wmind-dev/wmind/releases/download/mobile-v1.4.1/SHA256SUMS">checksum list for the same release</a>. Do not install if they differ.</p>
+          <summary>How to verify an Android installer</summary>
+          <p>Get the APK for your device and <code>SHA256SUMS</code> from the same release. If unsure of your architecture, choose the universal APK. The package name is <code>app.wmind.mobile</code>. Do not install if the file’s SHA-256 does not match.</p>
           <p>For your first test, create a map, exit, reopen it, and try exporting. Input, touch, and upgrade behavior still need verification on individual devices.</p>
         </details>
         <ol>
@@ -137,7 +136,7 @@
         <h3>Preview exports and generate a map with AI</h3>
         <p>Preview PNG, JPEG, SVG or PDF exports full screen and return to adjust the export settings. Under New → Generate with AI, turn text into a map using an AI-enabled Wmind server, or configure your own OpenAI-compatible HTTPS service in Settings → AI settings. Confirm where the prompt will go, then review the result before saving it as an editable map.</p>
         <h3>Check for updates</h3>
-        <p>A red dot on the Settings icon signals an update. Open Settings → Software update to read the notes and download and verify the APK for your device. Android asks you to confirm installation. On first use, allow installs from Wmind if prompted; no external storage permission is needed. Automatic checks only read public release information: at least 6 hours after success, or about 15 minutes after a failure. If upgrading from 1.3.2, you can also install the same-signed APK from this site over your existing app without uninstalling.</p>
+        <p>A red dot on the Settings icon signals an update. Open Settings → Software update to read the notes and download and verify the APK for your device. Android asks you to confirm installation. On first use, allow installs from Wmind if prompted; no external storage permission is needed. Automatic checks only read public release information: at least 6 hours after success, or about 15 minutes after a failure. Before a manual upgrade, export unsynced maps. Use a verified APK with the same signature and install it over the existing app without uninstalling.</p>
       </section>
 
       <section id="ios">

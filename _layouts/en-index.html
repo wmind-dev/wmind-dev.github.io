@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <script src="{{ '/site-language.js' | relative_url }}"{% if page.language_entry %} data-auto-zh="{{ '/zh/' | relative_url }}"{% endif %}></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Wmind · Free, open-source mind mapping for desktop and Android</title>
-  <meta name="description" content="Create mind maps and flowcharts offline on Windows, macOS, Linux and Android. Import XMind files, start with one of 22 templates or sync through your own server.">
+  <title>Wmind · Free open-source mind mapping for web and desktop</title>
+  <meta name="description" content="Try Wmind in your browser, download the offline editor for Windows, macOS or Linux, or self-host it to sync and share mind maps. Import XMind files or start with a template.">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="{{ '/en/' | absolute_url }}">
   <link rel="alternate" hreflang="zh-CN" href="{{ '/zh/' | absolute_url }}">
@@ -16,26 +16,27 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
   <meta property="og:url" content="{{ '/en/' | absolute_url }}">
-  <meta property="og:title" content="Wmind · Free, open-source mind mapping for desktop and Android">
-  <meta property="og:description" content="Create mind maps and flowcharts offline on Windows, macOS, Linux and Android. Import XMind files, start with one of 22 templates or sync through your own server.">
+  <meta property="og:title" content="Wmind · Free open-source mind mapping for web and desktop">
+  <meta property="og:description" content="Try Wmind in your browser, download the offline editor for Windows, macOS or Linux, or self-host it to sync and share mind maps. Import XMind files or start with a template.">
   <meta property="og:image" content="{{ '/assets/editor.webp' | absolute_url }}">
   <meta property="og:image:width" content="1600">
   <meta property="og:image:height" content="1000">
   <meta property="og:image:alt" content="Wmind editor showing a project plan with six branches">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Wmind · Free, open-source mind mapping for desktop and Android">
-  <meta name="twitter:description" content="Create mind maps and flowcharts offline on Windows, macOS, Linux and Android. Import XMind files, start with one of 22 templates or sync through your own server.">
+  <meta name="twitter:title" content="Wmind · Free open-source mind mapping for web and desktop">
+  <meta name="twitter:description" content="Try Wmind in your browser, download the offline editor for Windows, macOS or Linux, or self-host it to sync and share mind maps. Import XMind files or start with a template.">
   <meta name="twitter:image" content="{{ '/assets/editor.webp' | absolute_url }}">
   <meta name="twitter:image:alt" content="Wmind editor showing a project plan with six branches">
   <link rel="icon" type="image/webp" href="{{ '/assets/wmind.webp' | relative_url }}">
   <link rel="stylesheet" href="{{ '/style.css' | relative_url }}">
+  {% include site-identity.html %}
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "@id": "{{ '/#software' | absolute_url }}",
   "name": "Wmind",
-  "description": "Create mind maps and flowcharts offline on Windows, macOS, Linux and Android. Import XMind files, start with one of 22 templates or sync through your own server.",
+  "description": "Try Wmind in your browser, download the offline editor for Windows, macOS or Linux, or self-host it to sync and share mind maps. Import XMind files or start with a template.",
   "url": "{{ '/en/' | absolute_url }}",
   "applicationCategory": "DesignApplication",
   "operatingSystem": [
@@ -86,7 +87,7 @@
     <section class="hero" aria-labelledby="headline">
       <div class="intro wrap">
         <h1 id="headline">Let your ideas <span>branch out.</span></h1>
-        <p>Free, open-source mind mapping. <br class="phone">Work offline on desktop and Android.</p>
+        <p>Free, open-source mind mapping. <br class="phone">Try it in your browser or work offline on your desktop.</p>
         <div class="actions">
           <a class="secondary" href="https://demo.wmind.net">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M2 8h20m-12 3 6 3.5-6 3.5Z" stroke-linejoin="round"/></svg>
@@ -298,7 +299,7 @@
         </details>
         <details>
           <summary>Which platforms are available? What about iPhone and iPad?</summary>
-          <p>Downloads are available for Windows, macOS, Linux and Android. There is no official iOS installer yet. You can <a href="./guide.html#ios">build and sign Wmind</a> on a Mac with Xcode for your own iPhone or iPad.</p>
+          <p>Desktop downloads are available for Windows, macOS and Linux. For Android packages, check the <a href="#mobile">mobile downloads section</a>. There is no official iOS installer yet. You can <a href="./guide.html#ios">build and sign Wmind</a> on a Mac with Xcode for your own iPhone or iPad.</p>
         </details>
         <details>
           <summary>What if I edit the same map on two devices?</summary>
@@ -322,7 +323,7 @@
     <section class="downloads" id="download" aria-label="Downloads and self-hosting">
       <div class="wrap">
         <h2 id="download-title">Desktop downloads</h2>
-        <p class="version">Wmind 1.4.1 downloads will be available once the new release assets are published.</p>
+        <p class="version">Choose your operating system and processor below. No account is needed to edit offline.</p>
         <p class="version">
           <a id="release" href="https://github.com/wmind-dev/wmind/releases/tag/desktop-v1.4.1">Desktop v1.4.1</a>
           <span aria-hidden="true">·</span>
@@ -377,17 +378,15 @@
         </div>
         <section class="edition" id="mobile" aria-labelledby="mobile-title">
           <div>
-            <h2 id="mobile-title">Mobile downloads</h2>
+            <h2 id="mobile-title">Mobile installation options</h2>
             <p>Edit offline on Android or connect to your server to sync linked maps automatically while the app is open.</p>
+            <p id="android-status">APK downloads are listed here when a complete official release can be verified.</p>
             <p><a href="./guide.html#android">Android guide →</a></p>
             <p>No official iOS package yet. <a href="./guide.html#ios">Build for iOS →</a></p>
           </div>
-          <div class="delivery">
-            <a id="android-apk" href="https://github.com/wmind-dev/wmind/releases/download/mobile-v1.4.1/Wmind-1.4.1-android-release.apk">Universal APK</a>
-            <a id="android-arm64" href="https://github.com/wmind-dev/wmind/releases/download/mobile-v1.4.1/Wmind-1.4.1-android-arm64-v8a.apk">ARM64</a>
-            <a id="android-armv7" href="https://github.com/wmind-dev/wmind/releases/download/mobile-v1.4.1/Wmind-1.4.1-android-armeabi-v7a.apk">ARMv7</a>
-            <a id="android-sha" href="https://github.com/wmind-dev/wmind/releases/download/mobile-v1.4.1/SHA256SUMS">SHA256SUMS</a>
-            <a id="android-version" href="https://github.com/wmind-dev/wmind/releases/tag/mobile-v1.4.1">Android v1.4.1</a>
+          <div class="delivery" id="android-downloads">
+            <a href="https://github.com/wmind-dev/wmind/releases">Check official GitHub releases</a>
+            <a href="https://demo.wmind.net">Try Wmind in your browser</a>
           </div>
         </section>
         <section class="edition" aria-labelledby="server-title">

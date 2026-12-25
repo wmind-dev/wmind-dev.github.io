@@ -8,8 +8,8 @@ sitemap_page: true
   <meta charset="utf-8">
   <script src="{{ '/site-language.js' | relative_url }}"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Wmind 使用说明 · 安装、导入导出与多端同步</title>
-  <meta name="description" content="从第一张思维导图开始，学习桌面与 Android 操作、XMind 文件迁移、云端同步和冲突处理。附在 Mac 上自行编译 iPhone 与 iPad 应用的步骤。">
+  <title>Wmind 使用指南：创建思维导图、导入导出与多端同步</title>
+  <meta name="description" content="在浏览器或桌面版创建第一张 Wmind 思维导图，学习导入 XMind 文件、导出作品，以及通过自托管服务端同步和分享导图。">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="{{ '/zh/guide.html' | absolute_url }}">
   <link rel="alternate" hreflang="zh-CN" href="{{ '/zh/guide.html' | absolute_url }}">
@@ -20,15 +20,15 @@ sitemap_page: true
   <meta property="og:locale" content="zh_CN">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:url" content="{{ '/zh/guide.html' | absolute_url }}">
-  <meta property="og:title" content="Wmind 使用说明 · 安装、导入导出与多端同步">
-  <meta property="og:description" content="从第一张思维导图开始，学习桌面与 Android 操作、XMind 文件迁移、云端同步和冲突处理。附在 Mac 上自行编译 iPhone 与 iPad 应用的步骤。">
+  <meta property="og:title" content="Wmind 使用指南：创建思维导图、导入导出与多端同步">
+  <meta property="og:description" content="在浏览器或桌面版创建第一张 Wmind 思维导图，学习导入 XMind 文件、导出作品，以及通过自托管服务端同步和分享导图。">
   <meta property="og:image" content="{{ '/assets/editor.webp' | absolute_url }}">
   <meta property="og:image:width" content="1600">
   <meta property="og:image:height" content="1000">
   <meta property="og:image:alt" content="Wmind 编辑器中的产品发布计划导图与六个分支">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Wmind 使用说明 · 安装、导入导出与多端同步">
-  <meta name="twitter:description" content="从第一张思维导图开始，学习桌面与 Android 操作、XMind 文件迁移、云端同步和冲突处理。附在 Mac 上自行编译 iPhone 与 iPad 应用的步骤。">
+  <meta name="twitter:title" content="Wmind 使用指南：创建思维导图、导入导出与多端同步">
+  <meta name="twitter:description" content="在浏览器或桌面版创建第一张 Wmind 思维导图，学习导入 XMind 文件、导出作品，以及通过自托管服务端同步和分享导图。">
   <meta name="twitter:image" content="{{ '/assets/editor.webp' | absolute_url }}">
   <meta name="twitter:image:alt" content="Wmind 编辑器中的产品发布计划导图与六个分支">
   <link rel="icon" type="image/webp" href="{{ '/assets/wmind.webp' | relative_url }}">
@@ -67,9 +67,9 @@ sitemap_page: true
       <a href="#help">常见问题</a>
     </nav>
     <article>
+      {% include breadcrumbs.html label="面包屑导航" home="/zh/" title="使用说明" %}
       <h1>使用说明</h1>
-      <p>Wmind 1.4.1 正在迁移下载渠道；新仓发布对应安装包后，下载链接才会可用。</p>
-      <p class="lead">一张导图就能开始。电脑和 Android 手机都能离线编辑；想在浏览器里用，再连接自己的服务器。</p>
+      <p class="lead">无需安装即可<a href="https://demo.wmind.net">在线试画第一张思维导图</a>，数据只存在当前浏览器。要离线编辑，请<a href="./#download">下载桌面版</a>；需要跨设备同步，再<a href="./deploy.html">部署自己的服务端</a>。</p>
 
       <details class="manual-contents">
         <summary>本页目录</summary>
@@ -115,11 +115,10 @@ sitemap_page: true
 
       <section id="android">
         <h2>在手机上编辑</h2>
-        <p>从<a href="./#mobile">移动端下载区</a>获取签名 APK，核对来源为本项目的 GitHub Release，再按系统提示安装。Android 1.4.1 适用于 Android 7.0（API 24）及以上的 ARM64 或 ARMv7 设备。iOS 暂未提供安装包。</p>
-        <p>如果迁移前安装的 Android 1.3.3 没有提示升级，请下载并校验上方对应的安装包，直接覆盖安装。不要先卸载。</p>
+        <p>安装前先查看<a href="./#mobile">移动端下载区</a>或 <a href="https://github.com/wmind-dev/wmind/releases">GitHub 正式发布</a>。只有发布页列出 APK 和对应校验清单时才下载安装；如果没有，可先用<a href="https://demo.wmind.net">浏览器演示版</a>。</p>
         <details>
-          <summary>核对 Android 1.4.1 安装包</summary>
-          <p><a href="https://github.com/wmind-dev/wmind/releases/tag/mobile-v1.4.1">正式版 1.4.1</a> 提供 ARM64 和 ARMv7 两种分包。如果不确定手机架构，选通用 APK。应用包名为 <code>app.wmind.mobile</code>。将文件的 SHA-256 与<a href="https://github.com/wmind-dev/wmind/releases/download/mobile-v1.4.1/SHA256SUMS">同版校验清单</a>对照，不一致时不要安装。若下载的是新版，请使用对应版本的校验文件。</p>
+          <summary>如何核对 Android 安装包</summary>
+          <p>在同一发布页下载适合设备架构的 APK 和 <code>SHA256SUMS</code>；不确定架构时可选通用 APK。应用包名为 <code>app.wmind.mobile</code>。文件的 SHA-256 与清单不一致时不要安装。</p>
           <p>首次使用时，建议先新建一张测试图，退出后重开并试一次导出。不同机型的输入、触控和升级保留数据仍待真机验证。</p>
         </details>
         <ol>
@@ -141,7 +140,7 @@ sitemap_page: true
         <h3>预览导出与 AI 生成</h3>
         <p>选 PNG、JPEG、SVG 或 PDF 后可全屏预览，再返回调整导出设置。从「新建 → AI 生成导图」输入文字，通过已启用 AI 的 Wmind 服务器生成，也可在「设置 → AI 设置」配置手机独立的 OpenAI 兼容 HTTPS 服务。发送前确认目的地；满意后再保存为可编辑导图。</p>
         <h3>检查更新</h3>
-        <p>首页设置齿轮出现红点时，打开「设置 → 软件更新」查看说明、下载并校验适合设备的正式 APK，最后按 Android 系统提示确认安装。首次需允许来自 Wmind 的安装，不需要外部存储权限。自动检查只查询公开发布信息，不上传导图。成功后间隔至少 6 小时，失败后约 15 分钟重试。由 1.3.2 升级时，也可从官网下载同签名 APK 覆盖安装，请勿卸载原应用。</p>
+        <p>首页设置齿轮出现红点时，打开「设置 → 软件更新」查看说明、下载并校验适合设备的正式 APK，最后按 Android 系统提示确认安装。首次需允许来自 Wmind 的安装，不需要外部存储权限。自动检查只查询公开发布信息，不上传导图。成功后间隔至少 6 小时，失败后约 15 分钟重试。手动升级前先导出未同步的导图，核对安装包来源和签名后覆盖安装，不要先卸载。</p>
       </section>
 
       <section id="ios">

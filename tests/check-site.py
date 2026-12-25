@@ -2,6 +2,7 @@
 from html.parser import HTMLParser
 from pathlib import Path
 import json
+import re
 import sys
 from urllib.parse import urljoin, urlsplit
 from xml.etree import ElementTree as ET
@@ -33,6 +34,7 @@ class Page(HTMLParser):
             self.ld.append(json.loads(data))
 
 
+unique_titles, unique_descriptions = set(), set()
 for prefix in ("", "en/", "zh/"):
     lang = "zh" if prefix == "zh/" else "en"
     for p in paths:
@@ -47,9 +49,32 @@ for prefix in ("", "en/", "zh/"):
         assert alternates == {"en":f"{base}/en/{p}", "zh-CN":f"{base}/zh/{p}", "x-default":f"{base}/{p}"}, file
         tags = {a.get("property", a.get("name")): a.get("content") for t, a in page.tags if t == "meta"}
         assert tags["og:url"] == canonical and tags["twitter:image"] == tags["og:image"] == base + "/assets/editor.webp"
+        title = re.search("<title>([^<]+)</title>", s).group(1)
+        assert title == tags["og:title"] == tags["twitter:title"], file
+        assert tags["description"] == tags["og:description"] == tags["twitter:description"], file
+        if prefix:
+            unique_titles.add(title)
+            unique_descriptions.add(tags["description"])
+        assert "once the new release assets" not in s and "正在迁移下载渠道" not in s, file
+        links = [a.get("href", "") for t, a in page.tags if t == "a"]
+        assert not any("/download/mobile-v" in u or "/tag/mobile-v" in u for u in links), file
+        if not p or p == "guide.html":
+            assert "https://demo.wmind.net" in links, file
         if not p:
-            data, = page.ld
+            data, = [entry for entry in page.ld if entry["@type"] == "SoftwareApplication"]
             assert data["url"] == canonical and data["downloadUrl"] == canonical + "#download"
+            assert data["description"] == tags["description"]
+            website, = [entry for entry in page.ld if entry["@type"] == "WebSite"]
+            assert website["name"] == "Wmind" and website["url"] == base + "/"
+            assert sum("/download/desktop-v" in u for u in links) == 10
+        else:
+            assert any(a.get("itemtype") == "https://schema.org/BreadcrumbList" for _, a in page.tags)
+            assert [a["content"] for _, a in page.tags if a.get("itemprop") == "position"] == ["1", "2"]
+            home, = [a["href"] for t, a in page.tags if t=="a" and a.get("itemprop")=="item"]
+            assert urljoin(base + "/", home) == f"{base}/{lang}/"
+        if p == "deploy.html":
+            files = [u for u in links if "/releases/download/" in u]
+            assert len(files) == 3 and any(u.endswith("/SHA256SUMS") for u in files), file
         for t, a in page.tags:
             for key in ("href", "src"):
                 if key not in a:
@@ -59,4 +84,5 @@ for prefix in ("", "en/", "zh/"):
                     relative_path = url.path.removeprefix(urlsplit(base).path).lstrip("/")
                     target = root / relative_path
                     assert target.is_file() or (target / "index.html").is_file(), (file, a[key])
+assert len(unique_titles) == len(unique_descriptions) == 6
 print("Verified sitemap, robots, SEO metadata and internal links for all nine entries on", base)

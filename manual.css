@@ -11,6 +11,10 @@
 .manual nav { display: grid; gap: .25rem; position: sticky; top: 2rem; }
 .manual nav a { padding: .5rem 0; color: var(--muted); }
 .manual nav a:hover, .manual .chapter { color: var(--accent); }
+.manual .breadcrumbs { position: static; display: block; margin-bottom: .65rem; font-size: .9rem; }
+.breadcrumbs ol { display: flex; gap: .55rem; align-items: baseline; list-style: none; padding: 0; margin: 0; }
+.breadcrumbs li { margin: 0; padding: 0; }
+.breadcrumbs li + li::before { content: "/"; margin-right: .55rem; color: var(--muted); }
 .manual .chapter { font-weight: 700; margin-bottom: .5rem; }
 article { line-height: 1.85; overflow-wrap: anywhere; }
 h1 { font-size: clamp(2.4rem, 5vw, 3.75rem); }

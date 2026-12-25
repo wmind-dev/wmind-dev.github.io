@@ -8,8 +8,8 @@ sitemap_page: true
   <meta charset="utf-8">
   <script src="{{ '/site-language.js' | relative_url }}"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Wmind 自托管部署指南 · Docker、Compose 与 systemd</title>
-  <meta name="description" content="在 Linux 上用 Docker Compose、独立 Docker 容器或二进制文件部署 Wmind。配置 SQLite 或 PostgreSQL、HTTPS 反向代理、数据备份和升级。">
+  <title>Wmind 自托管部署指南：Linux、Docker Compose 与 systemd</title>
+  <meta name="description" content="下载适用于 Linux x64 或 ARM64 的 Wmind 服务端，通过 Docker Compose 或 systemd 部署，配置 HTTPS、数据库存储、备份和升级。">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="{{ '/zh/deploy.html' | absolute_url }}">
   <link rel="alternate" hreflang="zh-CN" href="{{ '/zh/deploy.html' | absolute_url }}">
@@ -20,15 +20,15 @@ sitemap_page: true
   <meta property="og:locale" content="zh_CN">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:url" content="{{ '/zh/deploy.html' | absolute_url }}">
-  <meta property="og:title" content="Wmind 自托管部署指南 · Docker、Compose 与 systemd">
-  <meta property="og:description" content="在 Linux 上用 Docker Compose、独立 Docker 容器或二进制文件部署 Wmind。配置 SQLite 或 PostgreSQL、HTTPS 反向代理、数据备份和升级。">
+  <meta property="og:title" content="Wmind 自托管部署指南：Linux、Docker Compose 与 systemd">
+  <meta property="og:description" content="下载适用于 Linux x64 或 ARM64 的 Wmind 服务端，通过 Docker Compose 或 systemd 部署，配置 HTTPS、数据库存储、备份和升级。">
   <meta property="og:image" content="{{ '/assets/editor.webp' | absolute_url }}">
   <meta property="og:image:width" content="1600">
   <meta property="og:image:height" content="1000">
   <meta property="og:image:alt" content="Wmind 编辑器中的产品发布计划导图与六个分支">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Wmind 自托管部署指南 · Docker、Compose 与 systemd">
-  <meta name="twitter:description" content="在 Linux 上用 Docker Compose、独立 Docker 容器或二进制文件部署 Wmind。配置 SQLite 或 PostgreSQL、HTTPS 反向代理、数据备份和升级。">
+  <meta name="twitter:title" content="Wmind 自托管部署指南：Linux、Docker Compose 与 systemd">
+  <meta name="twitter:description" content="下载适用于 Linux x64 或 ARM64 的 Wmind 服务端，通过 Docker Compose 或 systemd 部署，配置 HTTPS、数据库存储、备份和升级。">
   <meta name="twitter:image" content="{{ '/assets/editor.webp' | absolute_url }}">
   <meta name="twitter:image:alt" content="Wmind 编辑器中的产品发布计划导图与六个分支">
   <link rel="icon" type="image/webp" href="{{ '/assets/wmind.webp' | relative_url }}">
@@ -68,9 +68,9 @@ sitemap_page: true
       <a href="#upgrade">升级与排错</a>
     </nav>
     <article>
+      {% include breadcrumbs.html label="面包屑导航" home="/zh/" title="部署指南" %}
       <h1>部署 Wmind 服务端</h1>
-      <p>Wmind 1.4.1 正在迁移下载渠道；新仓发布对应安装包后，下载链接才会可用。</p>
-        <p class="lead">在一台 Linux 主机上部署自托管思维导图。推荐 Docker Compose；也可用 Docker CLI 单独运行两个容器，或直接用 systemd 管理服务端二进制。只想离线画图，可跳过部署。</p>
+      <p class="lead">先<a href="#package">下载并校验 Linux x64 或 ARM64 服务端</a>。推荐使用 Docker Compose；也可使用 Docker CLI 或 systemd。只在本机画图无需部署。</p>
 
       <details class="manual-contents">
         <summary>本页目录</summary>

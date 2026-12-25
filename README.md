@@ -6,6 +6,11 @@
 
 `sitemap.xml` 为两种语言的六个正式页面生成绝对 URL。站点地图、robots、canonical、hreflang 和分享卡片使用相同的发布地址。GitHub Pages 提供静态文件，同一次部署不会按每个访问请求的 Host 重新生成 XML。
 
+## 下载入口与收录范围
+
+- 桌面和 Linux 服务端保留已发布资产的直接下载链接。Android 与桌面独立发版：仅在正式移动 Release 同时提供通用 APK、ARM64、ARMv7 和同版校验文件时显示下载按钮。无 JavaScript、GitHub 限流或尚无完整安装包时，静态链接指向官方发布列表和浏览器演示，不拼接下载地址。
+- `demo.wmind.net` 是独立主机。主站用可抓取的普通链接介绍演示，不把演示域名、编辑器状态或访客导图写进主站的 sitemap。将来若有需要独立收录的公开演示介绍页，应由演示域名维护自己的 sitemap。另见 [Google 跨站 sitemap 提交要求](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap#cross-submit)。
+
 ## 语言路由
 
 - 首页、`/guide.html`、`/deploy.html` 是自动语言入口。按浏览器首选顺序匹配中、英文；无匹配、无法检测或禁用 JavaScript 时显示完整英文。

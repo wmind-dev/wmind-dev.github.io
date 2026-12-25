@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <script src="{{ '/site-language.js' | relative_url }}"{% if page.language_entry %} data-auto-zh="{{ '/zh/deploy.html' | relative_url }}"{% endif %}></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Self-host Wmind on Linux · Docker, Compose and systemd</title>
-  <meta name="description" content="Run Wmind with Docker Compose, standalone Docker containers or Linux binaries. Set up SQLite or PostgreSQL, configure HTTPS, back up your data and upgrade safely.">
+  <title>Self-host Wmind on Linux · Docker Compose and systemd guide</title>
+  <meta name="description" content="Download the Wmind server for Linux x64 or ARM64. Deploy with Docker Compose or systemd, configure HTTPS and database storage, and back up before upgrading.">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="{{ '/en/deploy.html' | absolute_url }}">
   <link rel="alternate" hreflang="zh-CN" href="{{ '/zh/deploy.html' | absolute_url }}">
@@ -16,15 +16,15 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
   <meta property="og:url" content="{{ '/en/deploy.html' | absolute_url }}">
-  <meta property="og:title" content="Self-host Wmind on Linux · Docker, Compose and systemd">
-  <meta property="og:description" content="Run Wmind with Docker Compose, standalone Docker containers or Linux binaries. Set up SQLite or PostgreSQL, configure HTTPS, back up your data and upgrade safely.">
+  <meta property="og:title" content="Self-host Wmind on Linux · Docker Compose and systemd guide">
+  <meta property="og:description" content="Download the Wmind server for Linux x64 or ARM64. Deploy with Docker Compose or systemd, configure HTTPS and database storage, and back up before upgrading.">
   <meta property="og:image" content="{{ '/assets/editor.webp' | absolute_url }}">
   <meta property="og:image:width" content="1600">
   <meta property="og:image:height" content="1000">
   <meta property="og:image:alt" content="Wmind editor showing a project plan with six branches">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Self-host Wmind on Linux · Docker, Compose and systemd">
-  <meta name="twitter:description" content="Run Wmind with Docker Compose, standalone Docker containers or Linux binaries. Set up SQLite or PostgreSQL, configure HTTPS, back up your data and upgrade safely.">
+  <meta name="twitter:title" content="Self-host Wmind on Linux · Docker Compose and systemd guide">
+  <meta name="twitter:description" content="Download the Wmind server for Linux x64 or ARM64. Deploy with Docker Compose or systemd, configure HTTPS and database storage, and back up before upgrading.">
   <meta name="twitter:image" content="{{ '/assets/editor.webp' | absolute_url }}">
   <meta name="twitter:image:alt" content="Wmind editor showing a project plan with six branches">
   <link rel="icon" type="image/webp" href="{{ '/assets/wmind.webp' | relative_url }}">
@@ -64,9 +64,9 @@
       <a href="#upgrade">Upgrades and troubleshooting</a>
     </nav>
     <article>
+      {% include breadcrumbs.html label="Breadcrumb" home="/en/" title="Deployment guide" %}
       <h1>Deploy the Wmind server</h1>
-      <p>Wmind 1.4.1 downloads will be available once the new release assets are published.</p>
-        <p class="lead">Host your own Wmind server on Linux. Docker Compose is recommended; you can also run two containers with the Docker CLI, or run the server binary as a systemd service. Skip this setup if you only need offline editing.</p>
+      <p class="lead">Start with the <a href="#package">Linux x64 or ARM64 server archive and checksums</a>. Docker Compose is recommended; Docker CLI and systemd instructions are also included. Offline editing does not require a server.</p>
 
       <details class="manual-contents">
         <summary>On this page</summary>

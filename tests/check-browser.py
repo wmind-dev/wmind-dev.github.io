@@ -117,6 +117,55 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Quiet, directory=root)) as ht
                 expect(tab).to_have_url(demo_target)
                 expect(tab).to_have_title('Demo target')
             ctx.close()
+        # Exercise real guide, breadcrumb and download links, including same-version
+        # mobile publication and API failures. Intercept only external destinations.
+        base_release = 'https://github.com/wmind-dev/wmind/releases'
+        api = 'https://api.github.com/repos/wmind-dev/wmind/releases?per_page=20'
+        def published(ver):
+            tag = 'mobile-v' + ver
+            names = [f'Wmind-{ver}-android-{abi}.apk' for abi in ('release', 'arm64-v8a', 'armeabi-v7a')] + ['SHA256SUMS']
+            return dict(tag_name=tag, draft=False, prerelease=False, assets=[
+                dict(name=n, state='uploaded', size=100, browser_download_url=f'{base_release}/download/{tag}/{n}') for n in names
+            ])
+        incomplete = published('1.4.2')
+        incomplete['assets'].pop()
+        wrong_host = published('1.4.3')
+        wrong_host['assets'][0]['browser_download_url'] = 'https://wrong.invalid/file.apk'
+        prerelease = dict(published('1.5.0'), prerelease=True)
+        safe_links = [base_release, 'https://demo.wmind.net']
+        for locale, lang in [('en-US', 'en'), ('zh-CN', 'zh')]:
+            ctx, tab = context(locale)
+            ctx.route(demo_target, lambda route: route.fulfill(content_type='text/html', body='<title>Demo target</title>'))
+            guide = f'/{lang}/guide.html'
+            home = f'/{lang}/'
+            tab.goto(origin + guide)
+            tab.locator('.lead a').first.click()
+            expect(tab).to_have_url(demo_target)
+            tab.goto(origin + guide)
+            tab.locator('nav.breadcrumbs a').click()
+            expect(tab).to_have_url(origin + home)
+            fallback = tab.locator('#android-downloads a')
+            scenarios = [
+                (403, [], False), (200, [], False), (200, [incomplete, wrong_host, prerelease], False),
+                (200, [incomplete, wrong_host, prerelease, published('1.4.1')], True),
+            ]
+            for code, payload, complete in scenarios:
+                ctx.route(api, lambda route: route.fulfill(status=code, json=payload))
+                tab.goto(origin + home + '#mobile')
+                tab.wait_for_function("typeof refreshDownloads === 'function'")
+                tab.evaluate("refreshDownloads()")
+                hrefs = fallback.evaluate_all('(els) => els.map(el => el.getAttribute("href"))')
+                if complete:
+                    assert hrefs == [a['browser_download_url'] for a in published('1.4.1')['assets']] + [base_release + '/tag/mobile-v1.4.1']
+                else:
+                    assert hrefs == safe_links
+                assert tab.locator('.platforms a').count() == 10
+                ctx.unroute(api)
+            ctx.close()
+            ctx, tab = context(locale, js=False)
+            tab.goto(origin + home + '#mobile')
+            assert tab.locator('#android-downloads a').evaluate_all('(els) => els.map(a => a.getAttribute("href"))') == safe_links
+            ctx.close()
         browser.close()
         assert not errors, errors
-        print(f"Chromium passed {count} entry checks plus switches, reload, anchors and storage/JS fallbacks")
+        print(f"Chromium passed {count} entry checks plus switches, reload, anchors, storage/JS fallbacks, guide navigation and Android release discovery")
