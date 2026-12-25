@@ -57,7 +57,13 @@ for prefix in ("", "en/", "zh/"):
             unique_descriptions.add(tags["description"])
         assert "once the new release assets" not in s and "正在迁移下载渠道" not in s, file
         links = [a.get("href", "") for t, a in page.tags if t == "a"]
-        assert not any("/download/mobile-v" in u or "/tag/mobile-v" in u for u in links), file
+        mobile_tag = "https://github.com/wmind-dev/wmind/releases/tag/mobile-v1.4.1"
+        mobile_assets = {f"https://github.com/wmind-dev/wmind/releases/download/mobile-v1.4.1/{name}"
+                         for name in ["Wmind-1.4.1-android-release.apk",
+                                      "Wmind-1.4.1-android-arm64-v8a.apk",
+                                      "Wmind-1.4.1-android-armeabi-v7a.apk", "SHA256SUMS"]}
+        actual_mobile = {u for u in links if "/download/mobile-v" in u or "/tag/mobile-v" in u}
+        assert actual_mobile == (mobile_assets | {mobile_tag} if not p else {mobile_tag} if p == "guide.html" else set()), file
         if not p or p == "guide.html":
             assert "https://demo.wmind.net" in links, file
         if not p:

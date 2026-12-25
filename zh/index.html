@@ -384,13 +384,16 @@ sitemap_page: true
           <div>
             <h2 id="mobile-title">移动端安装与试用</h2>
             <p>Android 版可离线编辑，也可连接自己的服务器，在前台自动同步已绑定导图。</p>
-            <p id="android-status">如有完整的官方 APK 和校验清单，会在这里列出。</p>
+            <p id="android-status">安装前请用同版 SHA256SUMS 核对文件。</p>
             <p><a href="./guide.html#android">Android 使用说明 →</a></p>
             <p>iOS 暂未提供安装包。<a href="./guide.html#ios">自行编译 iOS 版 →</a></p>
           </div>
-          <div class="delivery" id="android-downloads">
-            <a href="https://github.com/wmind-dev/wmind/releases">查看 GitHub 正式发布</a>
-            <a href="https://demo.wmind.net">在浏览器体验 Wmind</a>
+          <div class="delivery" id="android-downloads" data-mobile-version="1.4.1">
+            <a id="android-apk" href="https://github.com/wmind-dev/wmind/releases/download/mobile-v1.4.1/Wmind-1.4.1-android-release.apk">下载通用 APK</a>
+            <a id="android-arm64" href="https://github.com/wmind-dev/wmind/releases/download/mobile-v1.4.1/Wmind-1.4.1-android-arm64-v8a.apk">ARM64</a>
+            <a id="android-armv7" href="https://github.com/wmind-dev/wmind/releases/download/mobile-v1.4.1/Wmind-1.4.1-android-armeabi-v7a.apk">ARMv7</a>
+            <a href="https://github.com/wmind-dev/wmind/releases/download/mobile-v1.4.1/SHA256SUMS">SHA256SUMS</a>
+            <a href="https://github.com/wmind-dev/wmind/releases/tag/mobile-v1.4.1">Android v1.4.1</a>
           </div>
         </section>
         <section class="edition" aria-labelledby="server-title">

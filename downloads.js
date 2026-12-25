@@ -44,27 +44,29 @@ async function refreshDownloads() {
     label.textContent = label.textContent.replace(current, desktop.version)
   }
 
-  // The static fallback is the official release list, not a guessed APK URL.
-  // Accept the first complete mobile release even if its version matches desktop.
-  const mobile = findRelease(list, 'mobile-v', '0.0.0', version => [
+  // Keep the verified static mobile baseline when the API is unavailable or
+  // omits this release; only switch to a newer complete official mobile release.
+  const mobileDownloads = document.querySelector('#android-downloads')
+  const currentMobile = mobileDownloads.dataset.mobileVersion
+  if (!stable.test(currentMobile)) return
+  const mobile = findRelease(list, 'mobile-v', currentMobile, version => [
     ...['release', 'arm64-v8a', 'armeabi-v7a'].map(abi => `Wmind-${version}-android-${abi}.apk`),
     'SHA256SUMS'
   ])
   const zh = document.documentElement.lang.startsWith('zh')
   const status = document.querySelector('#android-status')
-  if (!mobile) {
-    status.textContent = zh ? '最近的正式发布中未找到完整的 Android 安装包，可先在浏览器试用。'
-      : 'No complete Android package was found in recent releases. You can try Wmind in your browser.'
-    return
-  }
+  if (!mobile) return
   const names = [zh ? '下载通用 APK' : 'Universal APK', 'ARM64', 'ARMv7', 'SHA256SUMS', 'Android v' + mobile.version]
   const anchors = [...mobile.urls, mobile.href].map((url, i) => {
     const anchor = document.createElement('a')
     anchor.href = url
+    const id = ['android-apk', 'android-arm64', 'android-armv7'][i]
+    if (id) anchor.id = id
     anchor.textContent = names[i]
     return anchor
   })
-  document.querySelector('#android-downloads').replaceChildren(...anchors)
+  mobileDownloads.replaceChildren(...anchors)
+  mobileDownloads.dataset.mobileVersion = mobile.version
   status.textContent = zh ? '安装前请用同版 SHA256SUMS 核对文件。' : 'Verify your download against SHA256SUMS from the same release.'
 }
 

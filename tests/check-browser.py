@@ -112,6 +112,13 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Quiet, directory=root)) as ht
                         assert a['x'] + a['width'] <= b['x'] + 1 or b['x'] + b['width'] <= a['x'] + 1 or a['y'] + a['height'] <= b['y'] + 1 or b['y'] + b['height'] <= a['y'] + 1, (locale, width, boxes)
                 if width <= 768:
                     assert abs(boxes[0]['y']-boxes[1]['y']) < 1 and abs(boxes[2]['y']-boxes[3]['y']) < 1 and boxes[2]['y'] > boxes[0]['y'], (locale, width, boxes)
+                downloads = tab.locator('#android-downloads')
+                assert downloads.locator('a').count() == 5
+                assert downloads.evaluate('(el) => el.scrollWidth <= el.clientWidth + 1')
+                assert tab.locator('#android-apk').evaluate('(el) => getComputedStyle(el).gridColumnStart') == '1'
+                universal, arm64, armv7 = [tab.locator('#' + id).bounding_box() for id in ('android-apk', 'android-arm64', 'android-armv7')]
+                assert universal and arm64 and armv7 and universal['width'] > arm64['width']
+                assert abs(arm64['y'] - armv7['y']) < 1
                 buttons.first.focus()
                 tab.keyboard.press('Enter')
                 expect(tab).to_have_url(demo_target)
@@ -132,7 +139,9 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Quiet, directory=root)) as ht
         wrong_host = published('1.4.3')
         wrong_host['assets'][0]['browser_download_url'] = 'https://wrong.invalid/file.apk'
         prerelease = dict(published('1.5.0'), prerelease=True)
-        safe_links = [base_release, 'https://demo.wmind.net']
+        def mobile_links(version):
+            return [a['browser_download_url'] for a in published(version)['assets']] + [base_release + '/tag/mobile-v' + version]
+        safe_links = mobile_links('1.4.1')
         for locale, lang in [('en-US', 'en'), ('zh-CN', 'zh')]:
             ctx, tab = context(locale)
             ctx.route(demo_target, lambda route: route.fulfill(content_type='text/html', body='<title>Demo target</title>'))
@@ -146,19 +155,22 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Quiet, directory=root)) as ht
             expect(tab).to_have_url(origin + home)
             fallback = tab.locator('#android-downloads a')
             scenarios = [
-                (403, [], False), (200, [], False), (200, [incomplete, wrong_host, prerelease], False),
-                (200, [incomplete, wrong_host, prerelease, published('1.4.1')], True),
+                (403, [], '1.4.1'), (200, [], '1.4.1'),
+                (200, [incomplete, wrong_host, prerelease], '1.4.1'),
+                (200, [incomplete, wrong_host, prerelease, published('1.4.1')], '1.4.1'),
+                (200, [published('1.4.0')], '1.4.1'),
+                (200, [incomplete, wrong_host, prerelease, published('1.4.4')], '1.4.4'),
             ]
-            for code, payload, complete in scenarios:
+            for code, payload, expected_version in scenarios:
                 ctx.route(api, lambda route: route.fulfill(status=code, json=payload))
                 tab.goto(origin + home + '#mobile')
                 tab.wait_for_function("typeof refreshDownloads === 'function'")
                 tab.evaluate("refreshDownloads()")
                 hrefs = fallback.evaluate_all('(els) => els.map(el => el.getAttribute("href"))')
-                if complete:
-                    assert hrefs == [a['browser_download_url'] for a in published('1.4.1')['assets']] + [base_release + '/tag/mobile-v1.4.1']
-                else:
-                    assert hrefs == safe_links
+                assert hrefs == mobile_links(expected_version)
+                assert tab.locator('#android-downloads').get_attribute('data-mobile-version') == expected_version
+                assert 'SHA256SUMS' in tab.locator('#android-status').inner_text()
+                assert tab.locator('#android-apk, #android-arm64, #android-armv7').count() == 3
                 assert tab.locator('.platforms a').count() == 10
                 ctx.unroute(api)
             ctx.close()
